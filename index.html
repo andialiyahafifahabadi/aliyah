@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Undangan Ulang Tahun 🎂</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive;
+      background: linear-gradient(45deg, red, orange, yellow, green, blue, purple, pink);
+      background-size: 400% 400%;
+      animation: gradientBG 10s ease infinite;
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .container {
+      margin-top: 100px;
+    }
+
+    h1 {
+      font-size: 40px;
+      text-shadow: 2px 2px 5px black;
+    }
+
+    p {
+      font-size: 20px;
+    }
+
+    button {
+      padding: 15px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      margin: 20px;
+      transition: 0.3s;
+    }
+
+    #yesBtn {
+      background-color: white;
+      color: green;
+    }
+
+    #noBtn {
+      background-color: white;
+      color: red;
+      position: absolute;
+    }
+
+    #message {
+      margin-top: 30px;
+      font-size: 22px;
+      display: none;
+      background: rgba(255,255,255,0.2);
+      padding: 15px;
+      border-radius: 15px;
+    }
+
+    .sticker {
+      position: absolute;
+      font-size: 40px;
+      animation: float 5s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0% {transform: translateY(0px);}
+      50% {transform: translateY(-20px);}
+      100% {transform: translateY(0px);}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🎉 Undangan Ulang Tahun 🎂</h1>
+    <p>Kamu mau datang ke pesta ulang tahunku? 🥳</p>
+
+    <button id="yesBtn">Mau 💖</button>
+    <button id="noBtn">Tidak 🙈</button>
+
+    <div id="message">
+      Yeyy! Aku senang banget kamu mau datang! 🎉🥳<br>
+      Siapkan dirimu untuk pesta seru penuh tawa, kue, dan kejutan! 🎂🎁
+    </div>
+  </div>
+
+  <!-- Stiker -->
+  <div class="sticker" style="top:10%; left:5%;">🎈</div>
+  <div class="sticker" style="top:20%; left:80%;">🎂</div>
+  <div class="sticker" style="top:70%; left:10%;">🎁</div>
+  <div class="sticker" style="top:60%; left:85%;">🎉</div>
+  <div class="sticker" style="top:40%; left:50%;">✨</div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const message = document.getElementById("message");
+
+    yesBtn.addEventListener("click", () => {
+      message.style.display = "block";
+    });
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+  </script>
+
+</body>
+</html>
